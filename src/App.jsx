@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import {
   PieChart,
   Pie,
@@ -15,11 +15,14 @@ import {
   Legend,
 } from "recharts";
 
-function App() {
+function App({ onLogout }) {
+
+  const handleLogout = () => {
+    if (onLogout) onLogout()
+  }
 
   const [activePage, setActivePage] = useState("dashboard");
   const [showFilter, setShowFilter] = useState(false);
-  const [selectedRole, setSelectedRole] = useState("All");
   const pieData = [
   { name: "Users", value: 8542 },
   { name: "Workers", value: 2145 },
@@ -66,44 +69,38 @@ const lineData = [
     jobs: 52,
   },
 ];
-const totalWorkers = workers.length;
-
-const pendingWorkers = workers.filter(w => w.status === "Pending").length;
-
-const verifiedWorkers = workers.filter(w => w.status === "Verified").length;
-
-const rejectedWorkers = workers.filter(w => w.status === "Rejected").length;
+// const totalWorkers = workers.length;
+// const pendingWorkers = workers.filter(w => w.status === "Pending").length;
+// const verifiedWorkers = workers.filter(w => w.status === "Verified").length;
+// const rejectedWorkers = workers.filter(w => w.status === "Rejected").length;
+/*
 const users = [
-
   {
     name: "Nimal Perera",
     role: "Client",
     email: "nimal@gmail.com",
     status: "Active",
   },
-
   {
     name: "Kasun Silva",
     role: "Worker",
     email: "kasun@gmail.com",
     status: "Pending",
   },
-
   {
     name: "Admin User",
     role: "Admin",
     email: "admin@sevalink.com",
     status: "Active",
   },
-
   {
     name: "Blocked User",
     role: "Blocked",
     email: "blocked@gmail.com",
     status: "Blocked",
   },
-
 ];
+*/
   // ================= DASHBOARD =================
   if (activePage === "dashboard") {
     return (
@@ -177,7 +174,7 @@ const users = [
   Settings
 </button>
 
-            <button className="w-full text-left hover:bg-red-500 py-2 px-4 rounded-xl text-sm">
+            <button onClick={handleLogout} className="w-full text-left hover:bg-red-500 py-2 px-4 rounded-xl text-sm">
               Logout
             </button>
 
@@ -324,7 +321,7 @@ const users = [
   Settings
 </button>
 
-            <button className="w-full text-left hover:bg-red-500 py-2 px-4 rounded-xl text-sm">
+            <button onClick={handleLogout} className="w-full text-left hover:bg-red-500 py-2 px-4 rounded-xl text-sm">
               Logout
             </button>
 
@@ -602,7 +599,7 @@ const users = [
   Settings
 </button>
 
-            <button className="w-full text-left hover:bg-red-500 py-2 px-4 rounded-xl text-sm">
+            <button onClick={handleLogout} className="w-full text-left hover:bg-red-500 py-2 px-4 rounded-xl text-sm">
               Logout
             </button>
 
@@ -793,7 +790,7 @@ if (activePage === "jobs") {
   Settings
 </button>
 
-    <button className="w-full text-left hover:bg-red-500 py-2 px-4 rounded-xl text-sm">
+            <button onClick={handleLogout} className="w-full text-left hover:bg-red-500 py-2 px-4 rounded-xl text-sm">
       Logout
     </button>
 
@@ -998,7 +995,7 @@ if (activePage === "chat") {
   Settings
 </button>
 
-          <button className="w-full text-left hover:bg-red-500 py-2 px-4 rounded-xl text-sm">
+          <button onClick={handleLogout} className="w-full text-left hover:bg-red-500 py-2 px-4 rounded-xl text-sm">
             Logout
           </button>
 
@@ -1291,7 +1288,7 @@ if (activePage === "analytics") {
   Settings
 </button>
 
-          <button className="w-full text-left hover:bg-red-500 py-2 px-4 rounded-xl text-sm">
+          <button onClick={handleLogout} className="w-full text-left hover:bg-red-500 py-2 px-4 rounded-xl text-sm">
             Logout
           </button>
 
@@ -1646,7 +1643,7 @@ if (activePage === "disputes") {
   Settings
 </button>
 
-          <button className="w-full text-left hover:bg-red-500 py-2 px-4 rounded-xl text-sm">
+          <button onClick={handleLogout} className="w-full text-left hover:bg-red-500 py-2 px-4 rounded-xl text-sm">
             Logout
           </button>
 
@@ -1959,7 +1956,7 @@ if (activePage === "settings") {
             Settings
           </button>
 
-          <button className="w-full text-left hover:bg-red-500 py-2 px-4 rounded-xl text-sm">
+          <button onClick={handleLogout} className="w-full text-left hover:bg-red-500 py-2 px-4 rounded-xl text-sm">
             Logout
           </button>
 

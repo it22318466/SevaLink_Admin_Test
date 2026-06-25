@@ -1,0 +1,1 @@
+GRANT ALL PRIVILEGES ON DATABASE sevalink TO sevalink_user;
